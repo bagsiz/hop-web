@@ -254,7 +254,7 @@ w("privacy/index.html", doc(tr, "/privacy", "/en/privacy", "privacy", "Gizlilik 
 w("en/privacy/index.html", doc(en, "/en/privacy", "/privacy", "privacy", "Privacy Policy"))
 w("support/index.html", doc(tr, "/support", "/en/support", "support", "Destek"))
 w("en/support/index.html", doc(en, "/en/support", "/support", "support", "Support"))
-nf = head(tr, "/404", "Sayfa bulunamadı – Hop", "Sayfa bulunamadı", "/en/", canonical=False) + topbar(tr, "/en/") + \
+nf = head(tr, "/404", "Sayfa bulunamadı – Hop", "Sayfa bulunamadı", None, canonical=False) + topbar(tr, "/en/") + \
      '<main id="main" class="doc"><h1>404</h1><p>Sayfa bulunamadı / Page not found.</p><p><a href="/">Hop (TR)</a> · <a href="/en/">Hop (EN)</a></p></main>' + footer(tr) + '</body></html>\n'
 w("404.html", nf)
 w("style.css", CSS.strip() + "\n")
