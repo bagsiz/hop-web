@@ -1,0 +1,62 @@
+{
+  "parent": {
+    "01_devices": {
+      "tr": "Tüm cihazlar tek ekranda",
+      "en-US": "All devices, one screen"
+    },
+    "02_summary": {
+      "tr": "Süre isteklerini anında onayla",
+      "en-US": "Approve time requests instantly"
+    },
+    "03_groups": {
+      "tr": "Oyuna limit, eğitime serbest",
+      "en-US": "Limit games, allow learning"
+    },
+    "04_rules": {
+      "tr": "Günlük limit ve saat planı",
+      "en-US": "Daily limits and schedules"
+    },
+    "05_location": {
+      "tr": "Çocuğun nerede olduğunu gör",
+      "en-US": "Always know where they are"
+    },
+    "06_zones": {
+      "tr": "Güvenli bölge uyarıları",
+      "en-US": "Safe zone alerts"
+    },
+    "07_chores": {
+      "tr": "Görevi yapana ekstra süre",
+      "en-US": "Chores earn extra time"
+    },
+    "08_weekly": {
+      "tr": "Haftalık özet raporu",
+      "en-US": "Your weekly summary"
+    }
+  },
+  "child": {
+    "01_home": {
+      "tr": "Kalan süren hep gözünün önünde",
+      "en-US": "Your screen time, at a glance"
+    },
+    "02_chores": {
+      "tr": "Görevi yap, ekstra süre kazan",
+      "en-US": "Do chores, earn extra time"
+    },
+    "03_sos": {
+      "tr": "Yardım lazımsa tek dokunuş",
+      "en-US": "Help is one press away"
+    },
+    "04_time": {
+      "tr": "Süre bitti mi? Nazikçe iste",
+      "en-US": "Need more time? Just ask"
+    },
+    "05_locked": {
+      "tr": "Mola zamanı, ebeveynin haberdar",
+      "en-US": "Break time, parents in the loop"
+    },
+    "06_pairing": {
+      "tr": "Ebeveynle eşleştirmek çok kolay",
+      "en-US": "Pairing with parents is easy"
+    }
+  }
+}
