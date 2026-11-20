@@ -13,6 +13,7 @@ img/                                 WebP + PNG fallback, og-*.jpg (1200x675)
 tools/build.py                       HTML'i üretir (metinler burada); çıktı repoda commit'li
 tools/content/                       gizlilik/destek gövdeleri (hop reposu build_hosting.py'den)
 tools/check_links.py                 iç link/görsel kontrolü
+tools/check_overflow.py              mobil taşma testi (Playwright + Chrome, 360/390px, scrollWidth <= innerWidth)
 ```
 
 ## Düzenleme
