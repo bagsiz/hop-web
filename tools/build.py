@@ -38,7 +38,7 @@ T = {
   priv_more="Gizlilik politikasının tamamı →",
   faq_h="Sık sorulan sorular",
   faqs=[("Hop ücretsiz mi?","Fiyatlandırma ve sürüm bilgisi App Store'da yayınlandığında mağaza sayfasında yer alacak. Hop'ta reklam yoktur."),
-        ("Hangi cihazlar destekleniyor?","Çocuğun cihazı olarak iPhone/iPad, Android telefon ve Android TV. Ebeveyn uygulaması iPhone için; App Store'da yayınlandığında indirilebilir. Android sürümü yakında."),
+        ("Hangi cihazlar destekleniyor?","Çocuğun cihazı olarak iPhone/iPad, Android telefon ve Android TV. Ebeveyn uygulaması iPhone için App Store'da. Android sürümü yakında."),
         ("iPhone'da neden Aile Paylaşımı gerekiyor?","Hop Çocuk, Apple'ın Ekran Süresi (Family Controls) altyapısını kullanır; bunun için çocuğun Apple Kimliği Aile Paylaşımı'nda olmalıdır."),
         ("Konumu her zaman görebilir miyim?","Hayır. Konum yalnızca sen açarsan ve çocuğun cihazında izin verilirse toplanır. SOS'ta o anki konum gönderilir."),
         ("Çocuğum ek süre isteyebilir mi?","Evet. Süre dolunca “Ebeveynden süre iste”ye basar; sen bildirimden süreyi seçip onaylar ya da reddedersin."),
@@ -76,7 +76,7 @@ T = {
   priv_more="Read the full privacy policy →",
   faq_h="Frequently asked questions",
   faqs=[("Is Hop free?","Pricing will appear on the App Store page once published. Hop has no ads."),
-        ("Which devices are supported?","For the child's device: iPhone/iPad, Android phone and Android TV. The parent app is for iPhone and will be downloadable from the App Store when released. The Android version is coming soon."),
+        ("Which devices are supported?","For the child's device: iPhone/iPad, Android phone and Android TV. The parent app for iPhone is available on the App Store. The Android version is coming soon."),
         ("Why does iPhone need Family Sharing?","Hop Child uses Apple's Screen Time (Family Controls) framework, which requires the child's Apple ID to be in Family Sharing."),
         ("Can I always see the location?","No. Location is collected only if you turn it on and permission is granted on the child's device. With SOS the current location is sent."),
         ("Can my child ask for more time?","Yes. When time is up they tap “Ask parent for time”; you choose an amount and approve or deny from the notification."),
@@ -255,7 +255,7 @@ def footer(t):
 
 SCRIPT = """<script>
 // App Store linkleri TEK YERDE: yayına çıkınca "#" yerine gerçek URL'yi yaz ("Yakında" notu otomatik kalkar).
-const STORE_LINKS = { parent: "#", child: "#" };
+const STORE_LINKS = { parent: "https://apps.apple.com/app/id6835566334", child: "#" };
 document.querySelectorAll("[data-store]").forEach(function (a) {
   var u = STORE_LINKS[a.dataset.store];
   if (u && u !== "#") { a.href = u; a.removeAttribute("aria-disabled"); var b = a.parentNode.querySelector(".badge"); if (b) b.remove(); }
