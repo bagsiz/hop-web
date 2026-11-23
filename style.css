@@ -31,7 +31,7 @@ nav.main a:hover{color:var(--ink)}
 .store small{font-size:11px;font-weight:500;letter-spacing:.01em;opacity:.85}.store b{font-size:18px;font-weight:600;letter-spacing:-.01em}
 .store-c{font-size:13px;color:var(--mut);padding-left:2px}
 .store-c{line-height:1.45}.store-c .badge{display:block;color:var(--ink2)}.store-c .badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 7px 1px 0;vertical-align:middle}
-.stage{background:var(--panel);border-radius:20px;height:min(108vw,440px);overflow:hidden;display:flex;justify-content:center;align-items:center;position:relative}
+.stage{border-radius:20px;height:min(108vw,440px);overflow:hidden;display:flex;justify-content:center;align-items:center;position:relative}
 .stage .phone{flex:none;width:44%}
 .stage .phone.s{width:35%}
 .stage .phone.l{margin-right:-8%}.stage .phone.r{margin-left:-8%}.stage .phone.m{position:relative;z-index:2}
