@@ -37,7 +37,7 @@ T = {
   privs=[("Reklam yok","Reklam ve reklam amaçlı izleme yok, üçüncü taraf analiz SDK'sı yok."),("Veri satılmaz","Çocuğa ait veriler satılmaz, kiralanmaz, pazarlama için paylaşılmaz."),("Apple Ekran Süresi","iPhone'da Apple'ın Family Controls altyapısı kullanılır; seçim jetonları yalnızca çocuğun cihazında kalır.")],
   priv_more="Gizlilik politikasının tamamı →",
   faq_h="Sık sorulan sorular",
-  faqs=[("Hop ücretsiz mi?","Fiyatlandırma ve sürüm bilgisi App Store'da yayınlandığında mağaza sayfasında yer alacak. Hop'ta reklam yoktur."),
+  faqs=[("Hop ücretsiz mi?","Evet, Hop Ebeveyn ve Hop Çocuk şu an ücretsiz. Hop'ta reklam yoktur."),
         ("Hangi cihazlar destekleniyor?","Çocuğun cihazı olarak iPhone/iPad, Android telefon ve Android TV. Ebeveyn uygulaması iPhone için App Store'da. Android sürümü yakında."),
         ("iPhone'da neden Aile Paylaşımı gerekiyor?","Hop Çocuk, Apple'ın Ekran Süresi (Family Controls) altyapısını kullanır; bunun için çocuğun Apple Kimliği Aile Paylaşımı'nda olmalıdır."),
         ("Konumu her zaman görebilir miyim?","Hayır. Konum yalnızca sen açarsan ve çocuğun cihazında izin verilirse toplanır. SOS'ta o anki konum gönderilir."),
@@ -75,7 +75,7 @@ T = {
   privs=[("No ads","No advertising or ad tracking, no third-party analytics SDKs."),("Data is never sold","Children's data is never sold, rented or shared for marketing."),("Apple Screen Time","On iPhone, Apple's Family Controls framework is used; selection tokens stay on the child's device.")],
   priv_more="Read the full privacy policy →",
   faq_h="Frequently asked questions",
-  faqs=[("Is Hop free?","Pricing will appear on the App Store page once published. Hop has no ads."),
+  faqs=[("Is Hop free?","Yes, Hop Parent and Hop Child are currently free. Hop has no ads."),
         ("Which devices are supported?","For the child's device: iPhone/iPad, Android phone and Android TV. The parent app for iPhone is available on the App Store. The Android version is coming soon."),
         ("Why does iPhone need Family Sharing?","Hop Child uses Apple's Screen Time (Family Controls) framework, which requires the child's Apple ID to be in Family Sharing."),
         ("Can I always see the location?","No. Location is collected only if you turn it on and permission is granted on the child's device. With SOS the current location is sent."),
@@ -87,6 +87,8 @@ T = {
  ),
 }
 
+GTM = ('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLGPBLS3"></script>'
+       '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>')
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">'
 
 # Çizgi ikonlar (Lucide, ISC lisansı) — inline, harici script yok.
@@ -238,7 +240,7 @@ def head(t, path, title, desc, alt_path, canonical=True, og_img=True):
     return (f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#ffffff">{can}{hl}{og}'
             f'<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">'
-            f'<link rel="apple-touch-icon" href="/apple-touch-icon.png">{FONTS}<link rel="stylesheet" href="/style.css"></head><body>')
+            f'<link rel="apple-touch-icon" href="/apple-touch-icon.png">{GTM}{FONTS}<link rel="stylesheet" href="/style.css"></head><body>')
 
 def topbar(t, alt_path, home=False):
     p = t["p"]
