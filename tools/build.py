@@ -255,7 +255,7 @@ def footer(t):
 
 SCRIPT = """<script>
 // App Store linkleri TEK YERDE: yayına çıkınca "#" yerine gerçek URL'yi yaz ("Yakında" notu otomatik kalkar).
-const STORE_LINKS = { parent: "https://apps.apple.com/app/id6835566334", child: "#" };
+const STORE_LINKS = { parent: "https://apps.apple.com/app/id6835566334", child: "https://apps.apple.com/app/id6835560383" };
 document.querySelectorAll("[data-store]").forEach(function (a) {
   var u = STORE_LINKS[a.dataset.store];
   if (u && u !== "#") { a.href = u; a.removeAttribute("aria-disabled"); var b = a.parentNode.querySelector(".badge"); if (b) b.remove(); }
