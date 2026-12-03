@@ -20,7 +20,7 @@ T = {
   steps=[("1","Ebeveyn uygulamasını kur","Hop Ebeveyn'de e-posta veya Google ile giriş yap. Limitleri, grupları ve zaman planını buradan yönet."),
          ("2","Çocuğun cihazını eşleştir","Çocuğun cihazında uygulamayı aç, ekrandaki kodu Hop Ebeveyn'de “Cihaz ekle”ye gir."),
          ("3","Dengeyi birlikte kurun","Kurallar anında cihaza ulaşır. Süre biterse çocuk nazikçe ek süre ister, sen onaylarsın.")],
-  dev_h="Çocuğun cihazı", devs=[("iPhone / iPad","Hop Çocuk uygulaması; Apple'ın Ekran Süresi altyapısı ve Aile Paylaşımı ile çalışır."),("Android telefon","Hop Android uygulaması; uygulama limitleri, web filtresi, yeni uygulama onayı."),("Android TV","Hop TV uygulaması; televizyonda da aynı kurallar ve ekran süresi.")],
+  dev_h="Çocuğun cihazı", devs=[("iPhone / iPad","Hop Çocuk uygulaması; Apple'ın Ekran Süresi altyapısı ve Aile Paylaşımı ile çalışır."),("Android telefon","Hop Android uygulaması; uygulama limitleri, web filtresi, yeni uygulama onayı."),("Android TV / Google TV","Hop TV uygulaması; televizyonda da aynı kurallar ve ekran süresi.")],
   feat_h="Özellikler", feat_p="Hop'ta gerçekten olan her şey, tek uygulamada.",
   feats=[("clock","Günlük limit ve zaman planı","Günlük toplam süre koy; okul saatinde, ders çalışırken ya da gece cihazı otomatik kısıtla."),
          ("grid","Uygulama grupları","Uygulama, kategori ve web sitelerinden grup yap; her birini izinli, engelli ya da süre limitli ayarla (iPhone)."),
@@ -29,16 +29,22 @@ T = {
          ("pin","Konum ve güvenli bölgeler","İstersen son konumu ve geçmişi gör; okuldan ya da evden çıkış/varış için alarm al."),
          ("sos","SOS","Çocuk acil düğmesine basınca konumuyla birlikte anında acil bildirim gelir."),
          ("checks","Görev ve ödül","Görev tanımla; çocuk “yaptım” der, sen onaylayınca ödül süresi otomatik eklenir."),
-         ("chart","Haftalık özet","Toplam kullanım, önceki haftayla karşılaştırma ve en çok kullanılan uygulamalar."),
+         ("screen","Ekran Süresi ekranı","Ailenin bugünkü toplamı ve her cihaz için bugün ile son 7 günün kullanımı, tek bakışta."),
+         ("chart","Haftalık özet","Her çocuk için toplam kullanım, önceki haftayla karşılaştırma ve en çok kullanılan uygulamalar."),
+         ("check","Süre isteklerini anında onayla","Çocuk süre isteyince özet ekranından +15, +30 ya da +60 dk ile hemen onayla ya da reddet."),
+         ("palette","Her çocuğa kendi rengi","Her çocuğa bir kimlik rengi seç; cihazlar ve raporlar uygulamada o renkle tanınır."),
          ("users","Çoklu ebeveyn","Birden fazla ebeveyn aynı aileyi davet koduyla yönetir; birden fazla çocuk cihazı eklenir."),
-         ("tv","TV desteği","Android TV'de de aynı kurallar: ekran süresi, kilit ve ekran görüntüsü görme.")],
+         ("tv","Android TV / Google TV desteği","Televizyonda da aynı kurallar: ekran süresi, kilit ve ekran görüntüsü görme."),
+         ("split","iPad desteği","Ebeveyn uygulaması iPad'de iki panelli düzenle çalışır: liste solda, ayrıntı sağda."),
+         ("globe","Tam İngilizce arayüz","Hop Ebeveyn ve Hop Çocuk hem Türkçe hem İngilizce kullanılabilir."),
+         ("access","Erişilebilirlik","VoiceOver, büyük yazı boyutu (Dynamic Type) ve daha büyük dokunma alanları desteklenir.")],
   shots_h="Ekranlardan bir bakış", shots_p="Ebeveyn ve çocuk uygulamalarından.", shots_parent="Hop Ebeveyn", shots_child="Hop Çocuk",
   priv_h="Gizlilik önce gelir", priv_p="Hop bir ebeveyn kontrol aracıdır; çocuğunun verisi ailenin kendisine aittir.",
   privs=[("Reklam yok","Reklam ve reklam amaçlı izleme yok, üçüncü taraf analiz SDK'sı yok."),("Veri satılmaz","Çocuğa ait veriler satılmaz, kiralanmaz, pazarlama için paylaşılmaz."),("Apple Ekran Süresi","iPhone'da Apple'ın Family Controls altyapısı kullanılır; seçim jetonları yalnızca çocuğun cihazında kalır.")],
   priv_more="Gizlilik politikasının tamamı →",
   faq_h="Sık sorulan sorular",
   faqs=[("Hop ücretsiz mi?","Evet, Hop Ebeveyn ve Hop Çocuk şu an ücretsiz. Hop'ta reklam yoktur."),
-        ("Hangi cihazlar destekleniyor?","Çocuğun cihazı olarak iPhone/iPad, Android telefon ve Android TV. Ebeveyn uygulaması iPhone için App Store'da. Android sürümü yakında."),
+        ("Hangi cihazlar destekleniyor?","Çocuğun cihazı olarak iPhone/iPad, Android telefon ve Android TV. Ebeveyn uygulaması iPhone ve iPad için App Store'da. Android sürümü yakında."),
         ("iPhone'da neden Aile Paylaşımı gerekiyor?","Hop Çocuk, Apple'ın Ekran Süresi (Family Controls) altyapısını kullanır; bunun için çocuğun Apple Kimliği Aile Paylaşımı'nda olmalıdır."),
         ("Konumu her zaman görebilir miyim?","Hayır. Konum yalnızca sen açarsan ve çocuğun cihazında izin verilirse toplanır. SOS'ta o anki konum gönderilir."),
         ("Çocuğum ek süre isteyebilir mi?","Evet. Süre dolunca “Ebeveynden süre iste”ye basar; sen bildirimden süreyi seçip onaylar ya da reddedersin."),
@@ -58,7 +64,7 @@ T = {
   steps=[("1","Install the parent app","Sign in to Hop Parent with email or Google. Manage limits, groups and schedules from here."),
          ("2","Pair your child's device","Open the app on your child's device and enter the on-screen code in Hop Parent under “Add device”."),
          ("3","Find balance together","Rules reach the device right away. When time runs out, your child asks politely and you approve.")],
-  dev_h="Your child's device", devs=[("iPhone / iPad","Hop Child app; works with Apple's Screen Time framework and Family Sharing."),("Android phone","Hop Android app; per-app limits, web filter, new-app approval."),("Android TV","Hop TV app; the same rules and screen time on the television.")],
+  dev_h="Your child's device", devs=[("iPhone / iPad","Hop Child app; works with Apple's Screen Time framework and Family Sharing."),("Android phone","Hop Android app; per-app limits, web filter, new-app approval."),("Android TV / Google TV","Hop TV app; the same rules and screen time on the television.")],
   feat_h="Features", feat_p="Everything Hop really does, in one app.",
   feats=[("clock","Daily limit and schedules","Set a daily total; automatically restrict the device during school hours, homework or at night."),
          ("grid","App groups","Group apps, categories and websites; set each to allowed, blocked or time limited (iPhone)."),
@@ -67,20 +73,26 @@ T = {
          ("pin","Location and safe zones","See the latest location and history if you wish; get alerts when they leave or reach school or home."),
          ("sos","SOS","When your child presses the emergency button you get an urgent alert with their location."),
          ("checks","Chores and rewards","Define chores; your child taps “done” and reward time is added when you approve."),
-         ("chart","Weekly summary","Total usage, comparison with the previous week and the most-used apps."),
+         ("screen","Screen Time screen","The family's total for today plus each device's usage for today and the last 7 days, at a glance."),
+         ("chart","Weekly summary","Per child: total usage, comparison with the previous week and the most-used apps."),
+         ("check","Approve time requests instantly","When your child asks for time, approve with +15, +30 or +60 min straight from the summary, or deny."),
+         ("palette","A colour for each child","Pick a signature colour for every child; devices and reports are recognisable by it in the app."),
          ("users","Multiple parents","Several parents manage one family with an invite code; add multiple child devices."),
-         ("tv","TV support","The same rules on Android TV: screen time, lock and seeing screenshots.")],
+         ("tv","Android TV / Google TV support","The same rules on the television: screen time, lock and seeing screenshots."),
+         ("split","iPad support","The parent app uses a two-pane layout on iPad: list on the left, details on the right."),
+         ("globe","Full English interface","Hop Parent and Hop Child are available in both Turkish and English."),
+         ("access","Accessibility","VoiceOver, large text (Dynamic Type) and larger tap targets are supported.")],
   shots_h="A look at the screens", shots_p="From the parent and child apps.", shots_parent="Hop Parent", shots_child="Hop Child",
   priv_h="Privacy comes first", priv_p="Hop is a parental control tool; your child's data belongs to your family.",
   privs=[("No ads","No advertising or ad tracking, no third-party analytics SDKs."),("Data is never sold","Children's data is never sold, rented or shared for marketing."),("Apple Screen Time","On iPhone, Apple's Family Controls framework is used; selection tokens stay on the child's device.")],
   priv_more="Read the full privacy policy →",
   faq_h="Frequently asked questions",
   faqs=[("Is Hop free?","Yes, Hop Parent and Hop Child are currently free. Hop has no ads."),
-        ("Which devices are supported?","For the child's device: iPhone/iPad, Android phone and Android TV. The parent app for iPhone is available on the App Store. The Android version is coming soon."),
+        ("Which devices are supported?","For the child's device: iPhone/iPad, Android phone and Android TV. The parent app is available on the App Store for iPhone and iPad. The Android version is coming soon."),
         ("Why does iPhone need Family Sharing?","Hop Child uses Apple's Screen Time (Family Controls) framework, which requires the child's Apple ID to be in Family Sharing."),
         ("Can I always see the location?","No. Location is collected only if you turn it on and permission is granted on the child's device. With SOS the current location is sent."),
         ("Can my child ask for more time?","Yes. When time is up they tap “Ask parent for time”; you choose an amount and approve or deny from the notification."),
-        ("How do I delete my data?","Removing a device from the family deletes all of its data and lifts restrictions. You can permanently delete your account and all family data in Hop Parent › Family screen › Account section with “Hesabı sil” (the app interface is currently available in Turkish). You can also request it by email."),
+        ("How do I delete my data?","Removing a device from the family deletes all of its data and lifts restrictions. You can permanently delete your account and all family data in Hop Parent › Family screen › Account section with “Delete account”. You can also request it by email."),
         ("Can several parents use it?","Yes. Several parents manage one family via an invite code, and you can add as many child devices as you need.")],
   foot_privacy="Privacy", foot_support="Support", foot_contact="Contact", skip="Skip to content", menu="Menu",
   alt_logo="Hop app icon",
@@ -89,7 +101,7 @@ T = {
 
 GTM = ('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLGPBLS3"></script>'
        '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>')
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">'
 
 # Çizgi ikonlar (Lucide, ISC lisansı) — inline, harici script yok.
 ICONS = {
@@ -108,6 +120,12 @@ ICONS = {
  "ban": '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
  "shield": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
  "hourglass": '<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+ "screen": '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M6 12l3-3 3 2 5-5"/>',
+ "palette": '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+ "check": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+ "split": '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M10 3v18"/>',
+ "globe": '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+ "access": '<circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/>',
  "chev": '<path d="m6 9 6 6 6-6"/>',
 }
 def icon(name, cls="ic"):
@@ -118,40 +136,40 @@ DEV_IC = ["tablet", "phone", "tv"]
 PRIV_IC = ["ban", "shield", "hourglass"]
 
 CSS = r"""
-:root{--accent:#FF6B4A;--accent-ink:#C2410C;--ink:#141414;--ink2:#3F3F46;--mut:#6B6B73;--line:#E7E5E2;--bg:#fff;--soft:#F7F6F4;--panel:#F1EFEC;--dark:#141414}
+:root{--accent:#FF6B4A;--accent-ink:#D2432A;--ink:#2A1A14;--ink2:#4A423C;--mut:#6E655E;--line:#EFE4DA;--bg:#FBF6F0;--card:#fff;--soft:#F5EDE5;--panel:#F3ECE5;--dark:#2A1A14;--head:"Baloo 2","Plus Jakarta Sans",-apple-system,system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
-body{margin:0;font:16px/1.6 Inter,-apple-system,system-ui,"Segoe UI",sans-serif;font-feature-settings:"cv11","ss01";color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;font:16px/1.6 "Plus Jakarta Sans",-apple-system,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}a{color:var(--accent-ink);text-underline-offset:3px}
-h1,h2,h3{color:var(--ink);text-wrap:balance}
+h1,h2,h3{color:var(--ink);text-wrap:balance}h1,h2{font-family:var(--head)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:100}.skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 /* üst bar */
-header.top{background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+header.top{background:rgba(251,246,240,.9);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
 header.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em;margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--head);font-weight:700;font-size:24px;letter-spacing:-.01em;margin-right:auto}
 .brand img{width:28px;height:28px;border-radius:7px}
 nav.main{display:none;gap:28px}nav.main a{color:var(--ink2);text-decoration:none;font-weight:500;font-size:14.5px}
 nav.main a:hover{color:var(--ink)}
 .lang{color:var(--ink2);text-decoration:none;font-weight:500;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;line-height:1.2}
-.lang:hover{border-color:#C9C6C1;color:var(--ink)}
+.lang:hover{border-color:#E5DACF;color:var(--ink)}
 /* hero */
 .hero{padding:48px 0 64px}
 .hero .wrap{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}.hero .wrap>*{min-width:0}
 .appicon img{width:56px;height:56px;border-radius:13px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .appicon{margin-bottom:24px}
-.hero h1{font-size:clamp(36px,8.4vw,60px);line-height:1.06;margin:0 0 20px;font-weight:650;letter-spacing:-.032em}
+.hero h1{font-size:clamp(38px,9vw,64px);line-height:1.04;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
 .hero p.lead{font-size:clamp(17px,2.2vw,19px);line-height:1.55;color:var(--mut);margin:0 0 32px;max-width:520px}
 .stores{display:flex;gap:16px 20px;flex-wrap:wrap}
 .store-i{display:flex;flex-direction:column;gap:8px}
-.store{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;text-decoration:none;border-radius:10px;padding:9px 18px 9px 14px;min-width:176px;transition:background .15s}
-.store:hover{background:#262626}
+.store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;border-radius:10px;padding:9px 18px 9px 14px;min-width:176px;transition:background .15s}
+.store:hover{background:#4A2F24}
 .store .apple{width:24px;height:24px;flex:none}
 .store span{display:flex;flex-direction:column;line-height:1.15}
 .store small{font-size:11px;font-weight:500;letter-spacing:.01em;opacity:.85}.store b{font-size:18px;font-weight:600;letter-spacing:-.01em}
 .store-c{font-size:13px;color:var(--mut);padding-left:2px}
 .store-c{line-height:1.45}.store-c .badge{display:block;color:var(--ink2)}.store-c .badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 7px 1px 0;vertical-align:middle}
-.stage{border-radius:20px;height:min(108vw,440px);overflow:hidden;display:flex;justify-content:center;align-items:center;position:relative}
+.stage{background:linear-gradient(160deg,#FFE9DF,#FBF6F0 70%);border-radius:28px;height:min(108vw,440px);overflow:hidden;display:flex;justify-content:center;align-items:center;position:relative}
 .stage .phone{flex:none;width:44%}
 .stage .phone.s{width:35%}
 .stage .phone.l{margin-right:-8%}.stage .phone.r{margin-left:-8%}.stage .phone.m{position:relative;z-index:2}
@@ -160,33 +178,33 @@ nav.main a:hover{color:var(--ink)}
 /* bölümler */
 section.s{padding:72px 0;border-top:1px solid var(--line)}
 section.s.soft{background:var(--soft)}
-section.s h2{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:0 0 12px;letter-spacing:-.025em;font-weight:600}
+section.s h2{font-size:clamp(32px,5.5vw,46px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em;font-weight:700}
 .sub{color:var(--mut);font-size:17px;margin:0 0 40px;max-width:600px}
-h3{font-weight:600;letter-spacing:-.01em}
+h3{font-weight:700;letter-spacing:-.005em}
 .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px;list-style:none;padding:0;margin:0 0 56px}
 .step{border-top:1px solid var(--line);padding:20px 0 24px}
-.step .n{font-size:13px;font-weight:600;color:var(--accent-ink);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-bottom:12px}
+.step .n{font-family:var(--head);font-size:18px;font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-bottom:12px}
 .step h3,.dev h3,.feat h3,.pv h3{margin:0 0 6px;font-size:17px;line-height:1.35}.step p,.dev p,.feat p,.pv p{margin:0;color:var(--mut);font-size:15.5px}
 .dev-h{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:0 0 16px}
-.devs{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:16px;background:#fff}
+.devs{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:20px;background:var(--card)}
 .dev{padding:24px;display:flex;gap:16px;align-items:flex-start}.dev+.dev{border-top:1px solid var(--line)}
-.ic{width:22px;height:22px;flex:none;color:var(--ink)}
+.ic{width:22px;height:22px;flex:none;color:var(--accent-ink)}
 .dev .ic{margin-top:2px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.feat{background:#fff;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start}
-.feat .ib{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;background:#fff;grid-row:1/3}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.feat{background:var(--card);padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start}
+.feat .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#FFEDE6;grid-row:1/3}
 .feat .ic{width:20px;height:20px}
 .shots-h{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:0 0 16px}
 .shots-h+.rail{margin-bottom:48px}.shots-h+.rail:last-child{margin-bottom:0}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;-webkit-overflow-scrolling:touch}
 .rail figure{margin:0;flex:0 0 248px;scroll-snap-align:start}
-.shot{background:var(--panel);border-radius:16px;height:380px;overflow:hidden;display:flex;justify-content:center;padding-top:32px}
+.shot{background:#FFEDE6;border-radius:24px;height:380px;overflow:hidden;display:flex;justify-content:center;padding-top:32px}
 .shot .phone{width:196px;flex:none;height:max-content}
 .rail figcaption{font-size:14.5px;font-weight:500;margin-top:12px;color:var(--ink2)}
-.dark{background:var(--dark);color:#F4F4F5;border-top:0!important}
-.dark h2,.dark h3{color:#fff}.dark .sub,.dark .pv p{color:#A1A1AA}.dark a{color:#fff}
+.dark{background:var(--dark);color:#FBF6F0;border-top:0!important}
+.dark h2,.dark h3{color:#fff}.dark .sub,.dark .pv p{color:#CDBFB5}.dark a{color:#fff}
 .pvs{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-bottom:40px}
-.pv{border-top:1px solid #2E2E33;padding-top:24px}.pv .ic{color:#fff;margin-bottom:16px}
+.pv{border-top:1px solid #4A3329;padding-top:24px}.pv .ic{color:var(--accent);margin-bottom:16px}
 .more{font-weight:500;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35)}.more:hover{text-decoration-color:#fff}
 .faq{border-top:1px solid var(--line);max-width:800px}
 details{border-bottom:1px solid var(--line)}
@@ -197,25 +215,25 @@ footer{border-top:1px solid var(--line);background:var(--soft);color:var(--mut);
 footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center}footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}footer .c{margin-left:0;flex-basis:100%}
 /* alt sayfalar */
 main.doc{max-width:720px;margin:0 auto;padding:48px 16px 96px;color:var(--ink2)}
-main.doc h1{font-size:clamp(30px,6vw,40px);line-height:1.1;letter-spacing:-.028em;font-weight:650;margin:0 0 12px}
+main.doc h1{font-size:clamp(32px,6vw,44px);line-height:1.1;letter-spacing:-.01em;font-weight:700;margin:0 0 12px}
 main.doc h1+p{color:var(--mut);margin-top:0}
 main.doc h2{margin:40px 0 12px;font-size:21px;font-weight:600;letter-spacing:-.015em;padding-top:24px;border-top:1px solid var(--line)}
 main.doc h3{margin:28px 0 6px;font-size:17px}main.doc h3+p{margin-top:0}
 main.doc li{margin-bottom:6px}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:16px 0}td,th{border-bottom:1px solid var(--line);padding:12px 16px 12px 0;text-align:left;font-size:14.5px;vertical-align:top;min-width:140px}
-th{font-size:12.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;border-bottom-color:#D6D3CE}
+th{font-size:12.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;border-bottom-color:#E5DACF}
 code{background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:5px;font-size:.88em}
 @media(min-width:760px){
 nav.main{display:flex}.wrap{padding:0 32px}main.doc{padding:72px 32px 112px}
 .hero{padding:80px 0 96px}.hero .wrap{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:56px}
-.stage{height:580px;border-radius:24px}
+.stage{height:580px;border-radius:32px}
 section.s{padding:104px 0}
 .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 .devs{grid-template-columns:repeat(3,minmax(0,1fr))}.dev+.dev{border-top:0;border-left:1px solid var(--line)}.dev{flex-direction:column}
 .pvs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{display:block;padding:28px 24px}.feat .ib{margin-bottom:18px}
 footer .c{margin-left:auto;flex-basis:auto}}
-@media(min-width:1000px){.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;overflow:visible}.rail figure{flex:none}.shot{height:460px;padding-top:44px}.shot .phone{width:236px}}
+@media(min-width:1000px){.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;overflow:visible}.shots-h+.rail{row-gap:32px}.rail figure{flex:none}.shot{height:460px;padding-top:44px}.shot .phone{width:236px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
 
@@ -238,7 +256,7 @@ def head(t, path, title, desc, alt_path, canonical=True, og_img=True):
           f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}">'
           f'<meta name="twitter:image" content="{SITE}/img/og-{lang}.jpg">') if canonical else ""
     return (f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#ffffff">{can}{hl}{og}'
+            f'<title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#FBF6F0">{can}{hl}{og}'
             f'<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">'
             f'<link rel="apple-touch-icon" href="/apple-touch-icon.png">{GTM}{FONTS}<link rel="stylesheet" href="/style.css"></head><body>')
 
@@ -293,8 +311,8 @@ def home(t, path):
             cap = CAP[app][f][L["cap"]]
             out += f'<figure><div class="shot"><div class="phone">{pic(prefix + f[3:] + "-" + l, alt_prefix + ": " + cap, 420, 912)}</div></div><figcaption>{cap}</figcaption></figure>'
         return out + '</div>'
-    pf = ["01_devices", "03_groups", "04_rules", "05_location", "06_zones", "07_chores"]
-    cf = ["01_home", "02_chores", "03_sos"]
+    pf = ["01_devices", "02_summary", "03_groups", "04_rules", "05_location", "06_zones", "07_chores", "08_weekly"]
+    cf = ["01_home", "02_chores", "03_sos", "04_time", "05_locked", "06_pairing"]
     h += f'<section class="s" id="{ids[2]}"><div class="wrap"><h2>{L["shots_h"]}</h2><p class="sub">{L["shots_p"]}</p>'
     h += f'<h3 class="shots-h">{L["shots_parent"]}</h3>{rail("parent", pf, "p-", L["shots_parent"])}<h3 class="shots-h">{L["shots_child"]}</h3>{rail("child", cf, "c-", L["shots_child"])}</div></section>'
     # privacy
