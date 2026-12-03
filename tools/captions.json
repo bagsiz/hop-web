@@ -58,5 +58,23 @@
       "tr": "Ebeveynle eşleştirmek çok kolay",
       "en-US": "Pairing with parents is easy"
     }
+  },
+  "ipad": {
+    "devices": {
+      "tr": "Liste solda, seçili cihazın ayrıntısı sağda",
+      "en-US": "Device list on the left, details on the right"
+    },
+    "rules": {
+      "tr": "Günlük limit ve izin verilen saat aralıkları",
+      "en-US": "Daily limit and allowed time ranges"
+    },
+    "location": {
+      "tr": "Haritada son konum ve bölgeler",
+      "en-US": "Last location and zones on the map"
+    },
+    "weekly": {
+      "tr": "Cihaz başına haftalık özet",
+      "en-US": "Weekly summary for each device"
+    }
   }
 }

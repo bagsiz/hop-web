@@ -38,7 +38,7 @@ T = {
          ("split","iPad desteği","Ebeveyn uygulaması iPad'de iki panelli düzenle çalışır: liste solda, ayrıntı sağda."),
          ("globe","Tam İngilizce arayüz","Hop Ebeveyn ve Hop Çocuk hem Türkçe hem İngilizce kullanılabilir."),
          ("access","Erişilebilirlik","VoiceOver, büyük yazı boyutu (Dynamic Type) ve daha büyük dokunma alanları desteklenir.")],
-  shots_h="Ekranlardan bir bakış", shots_p="Ebeveyn ve çocuk uygulamalarından.", shots_parent="Hop Ebeveyn", shots_child="Hop Çocuk",
+  shots_h="Ekranlardan bir bakış", shots_p="Ebeveyn ve çocuk uygulamalarından.", shots_parent="Hop Ebeveyn", shots_child="Hop Çocuk", shots_ipad="iPad", ipad_alt="Hop Ebeveyn iPad",
   priv_h="Gizlilik önce gelir", priv_p="Hop bir ebeveyn kontrol aracıdır; çocuğunun verisi ailenin kendisine aittir.",
   privs=[("Reklam yok","Reklam ve reklam amaçlı izleme yok, üçüncü taraf analiz SDK'sı yok."),("Veri satılmaz","Çocuğa ait veriler satılmaz, kiralanmaz, pazarlama için paylaşılmaz."),("Apple Ekran Süresi","iPhone'da Apple'ın Family Controls altyapısı kullanılır; seçim jetonları yalnızca çocuğun cihazında kalır.")],
   priv_more="Gizlilik politikasının tamamı →",
@@ -82,7 +82,7 @@ T = {
          ("split","iPad support","The parent app uses a two-pane layout on iPad: list on the left, details on the right."),
          ("globe","Full English interface","Hop Parent and Hop Child are available in both Turkish and English."),
          ("access","Accessibility","VoiceOver, large text (Dynamic Type) and larger tap targets are supported.")],
-  shots_h="A look at the screens", shots_p="From the parent and child apps.", shots_parent="Hop Parent", shots_child="Hop Child",
+  shots_h="A look at the screens", shots_p="From the parent and child apps.", shots_parent="Hop Parent", shots_child="Hop Child", shots_ipad="iPad", ipad_alt="Hop Parent iPad",
   priv_h="Privacy comes first", priv_p="Hop is a parental control tool; your child's data belongs to your family.",
   privs=[("No ads","No advertising or ad tracking, no third-party analytics SDKs."),("Data is never sold","Children's data is never sold, rented or shared for marketing."),("Apple Screen Time","On iPhone, Apple's Family Controls framework is used; selection tokens stay on the child's device.")],
   priv_more="Read the full privacy policy →",
@@ -175,6 +175,9 @@ nav.main a:hover{color:var(--ink)}
 .stage .phone.l{margin-right:-8%}.stage .phone.r{margin-left:-8%}.stage .phone.m{position:relative;z-index:2}
 .phone{border:6px solid #0F0F10;border-radius:32px;overflow:hidden;background:#0F0F10;box-shadow:0 1px 2px rgba(0,0,0,.08),0 16px 32px -16px rgba(0,0,0,.22)}
 .phone img{width:100%;border-radius:26px}
+.tablet{border:8px solid #0F0F10;border-radius:22px;overflow:hidden;background:#0F0F10;box-shadow:0 1px 2px rgba(0,0,0,.08),0 16px 32px -16px rgba(0,0,0,.22)}
+.tablet img{width:100%;height:auto;border-radius:14px;display:block}
+.rail.ipad figure{flex:0 0 300px}.rail.ipad .shot .tablet{width:228px;flex:none;height:max-content}
 /* bölümler */
 section.s{padding:72px 0;border-top:1px solid var(--line)}
 section.s.soft{background:var(--soft)}
@@ -233,7 +236,7 @@ section.s{padding:104px 0}
 .pvs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{display:block;padding:28px 24px}.feat .ib{margin-bottom:18px}
 footer .c{margin-left:auto;flex-basis:auto}}
-@media(min-width:1000px){.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;overflow:visible}.shots-h+.rail{row-gap:32px}.rail figure{flex:none}.shot{height:460px;padding-top:44px}.shot .phone{width:236px}}
+@media(min-width:1000px){.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;overflow:visible}.shots-h+.rail{row-gap:32px}.rail figure{flex:none}.shot{height:460px;padding-top:44px}.shot .phone{width:236px}.rail.ipad{grid-template-columns:repeat(2,minmax(0,1fr))}.rail.ipad .shot{height:540px}.rail.ipad .shot .tablet{width:340px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
 
@@ -311,10 +314,17 @@ def home(t, path):
             cap = CAP[app][f][L["cap"]]
             out += f'<figure><div class="shot"><div class="phone">{pic(prefix + f[3:] + "-" + l, alt_prefix + ": " + cap, 420, 912)}</div></div><figcaption>{cap}</figcaption></figure>'
         return out + '</div>'
+    def ipad_rail():
+        out = '<div class="rail ipad" tabindex="0" role="group" aria-label="%s">' % L["ipad_alt"]
+        for f in IPAD:
+            cap = CAP["ipad"][f][L["cap"]]
+            out += f'<figure><div class="shot"><div class="tablet">{pic("ip-" + f + "-" + l, L["ipad_alt"] + ": " + cap, 900, 1200)}</div></div><figcaption>{cap}</figcaption></figure>'
+        return out + '</div>'
+    IPAD = ["devices", "rules", "location", "weekly"]
     pf = ["01_devices", "02_summary", "03_groups", "04_rules", "05_location", "06_zones", "07_chores", "08_weekly"]
     cf = ["01_home", "02_chores", "03_sos", "04_time", "05_locked", "06_pairing"]
     h += f'<section class="s" id="{ids[2]}"><div class="wrap"><h2>{L["shots_h"]}</h2><p class="sub">{L["shots_p"]}</p>'
-    h += f'<h3 class="shots-h">{L["shots_parent"]}</h3>{rail("parent", pf, "p-", L["shots_parent"])}<h3 class="shots-h">{L["shots_child"]}</h3>{rail("child", cf, "c-", L["shots_child"])}</div></section>'
+    h += f'<h3 class="shots-h">{L["shots_parent"]}</h3>{rail("parent", pf, "p-", L["shots_parent"])}<h3 class="shots-h">{L["shots_child"]}</h3>{rail("child", cf, "c-", L["shots_child"])}<h3 class="shots-h">{L["shots_ipad"]}</h3>{ipad_rail()}</div></section>'
     # privacy
     h += f'<section class="s dark" id="privacy-i"><div class="wrap"><h2>{L["priv_h"]}</h2><p class="sub">{L["priv_p"]}</p><div class="pvs">'
     h += "".join(f'<div class="pv">{icon(PRIV_IC[i])}<h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(L["privs"])) + f'</div><a class="more" href="{t["p"]}/privacy">{L["priv_more"]}</a></div></section>'
